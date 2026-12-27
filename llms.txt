@@ -1,0 +1,22 @@
+# Lubbock Generator Rental
+
+> Lubbock Generator Rental is an independent referral site run by CCE Partners LLC, an Illinois company. It is not a generator rental company, does not own generators, and is not affiliated with any generator rental company. No generator rental company is signed up yet.
+
+Lubbock Generator Rental collects quote requests for commercial and industrial generator rental in Lubbock, TX and the South Plains. CCE Partners LLC reads each request. If it finds a generator rental company that may fit the job, it asks the requester before sharing their details, and shares them only if the requester agrees. If none is found, no generator rental company gets the requester's details. CCE Partners LLC reviews each request and replies within 1 business day.
+
+Service area: Lubbock, TX and the South Plains.
+
+## Pages
+
+- [Commercial Generator Rental in Lubbock, TX](https://lubbockgeneratorrental.com/): Request a commercial or industrial generator rental quote in Lubbock, TX. Send load kW, voltage, phase, runtime, cable needs, and dates for South Plains projects.
+- [Commercial Standby Generator Rental in Lubbock, TX](https://lubbockgeneratorrental.com/commercial-standby-generator-rental-lubbock-tx.html): Request a quote for commercial standby generator rental in Lubbock, TX. Gather kW load, voltage, fuel plan, cable run, and site access details for dispatch.
+- [Industrial 3-Phase Generator Rental in Lubbock, TX](https://lubbockgeneratorrental.com/industrial-3-phase-generator-rental-lubbock-tx.html): Request a quote for industrial 3-phase generator rental in Lubbock, TX. Plan 277/480V or 120/208V loads, motor starting surges, and heavy feeder cable runs.
+- [Emergency Backup Power Rental in Lubbock, TX](https://lubbockgeneratorrental.com/emergency-backup-power-lubbock-tx.html): Request a quote for emergency backup power generator rental in Lubbock, TX. Gather essential load, voltage, access, and electrician details for faster dispatch.
+- [Generator Fuel, Cable, and Delivery in Lubbock, TX](https://lubbockgeneratorrental.com/generator-fuel-cable-delivery-lubbock-tx.html): Plan generator fuel tanks, cam-lok cables, exhaust clearance, and truck delivery access for commercial rentals in Lubbock, TX.
+- [For generator companies in Lubbock, TX: Referral Inquiry](https://lubbockgeneratorrental.com/for-generator-companies.html): Partner inquiry for generator rental companies serving Lubbock, TX and the South Plains. Independent referral site run by CCE Partners LLC. Requests would go to one company only if written terms are agreed.
+- [Privacy Policy](https://lubbockgeneratorrental.com/privacy.html): Privacy policy for Lubbock Generator Rental, an independent referral site run by CCE Partners LLC. Explains form handling, FormSubmit delivery, retention, and deletion requests.
+
+## Contact
+
+- Email: contact@lubbockgeneratorrental.com
+- Sitemap: https://lubbockgeneratorrental.com/sitemap.xml

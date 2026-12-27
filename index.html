@@ -41,6 +41,37 @@
    "parentOrganization": {
     "@type": "Organization",
     "name": "CCE Partners LLC"
+   },
+   "areaServed": [
+    {
+     "@type": "Place",
+     "name": "Lubbock, TX"
+    },
+    {
+     "@type": "Place",
+     "name": "Wolfforth, TX"
+    },
+    {
+     "@type": "Place",
+     "name": "Plainview, TX"
+    },
+    {
+     "@type": "Place",
+     "name": "Levelland, TX"
+    },
+    {
+     "@type": "Place",
+     "name": "Brownfield, TX"
+    },
+    {
+     "@type": "Place",
+     "name": "Slaton, TX"
+    }
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@lubbockgeneratorrental.com"
    }
   },
   {
@@ -49,6 +80,18 @@
    "name": "Lubbock Generator Rental",
    "url": "https://lubbockgeneratorrental.com/",
    "publisher": {
+    "@id": "https://lubbockgeneratorrental.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://lubbockgeneratorrental.com/",
+   "url": "https://lubbockgeneratorrental.com/",
+   "name": "Commercial Generator Rental in Lubbock, TX: Quote Request | Lubbock Generator Rental",
+   "isPartOf": {
+    "@id": "https://lubbockgeneratorrental.com/#website"
+   },
+   "about": {
     "@id": "https://lubbockgeneratorrental.com/#organization"
    }
   },
@@ -130,8 +173,8 @@
 <main id="main" class="wrap">
  <div class="home-top">
   <div class="hero-intro">
-   <h1>Request a generator rental quote in Lubbock, TX</h1>
-   <p class="lead">Send kW load, voltage, phase, runtime, cable needs, and dates.</p>
+   <h1>Commercial generator rental quote requests in Lubbock, TX</h1>
+   <p class="lead">Send kW load, voltage, phase, runtime, cable needs, and dates, so a generator rental company can size temporary power for your commercial or industrial site. This is an independent referral site run by CCE Partners LLC, not a generator rental company. No generator rental company is signed up yet, and we share your details with a generator rental company only if you agree.</p>
   </div>
 
   <section id="quote" class="form-panel" aria-labelledby="quote-h">
@@ -145,6 +188,7 @@
     <input type="hidden" name="_next" value="https://lubbockgeneratorrental.com/thanks.html">
     <input type="hidden" name="_url" value="https://lubbockgeneratorrental.com/#quote">
     <input type="hidden" name="form" value="Quote request">
+    <input type="hidden" id="q-job-guide" name="job_guide" value="">
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
     <div><label for="q-name">Your name <span class="req">*</span></label><input id="q-name" type="text" name="name" autocomplete="name" required></div>
@@ -153,6 +197,7 @@
     <div><label for="q-contact">Best way to reach you</label>
      <select id="q-contact" name="best_contact"><option value="Email" selected>Email</option><option value="Phone">Phone</option><option value="Text message">Text message</option></select></div>
 
+    <p class="full job-context" id="job-context" role="status" hidden></p>
     <div class="full"><label for="q-job">What needs temporary or backup power? <span class="req">*</span><span class="hint">Facility or equipment type and estimated kW/kVA load, if known.</span></label><textarea id="q-job" name="power_details" rows="2" placeholder="For example, 200 kW 480V 3-phase backup for a warehouse switchgear shutdown" required></textarea></div>
 
     <div class="full"><label for="q-location">Job address or nearest cross streets <span class="req">*</span></label><input id="q-location" type="text" name="job_location" placeholder="Lubbock address, town, or nearest cross streets" required></div>
@@ -181,6 +226,7 @@
     </details>
 
     <div class="full"><label class="check"><input type="checkbox" name="consent_contact" value="Yes" required><span>I agree that Lubbock Generator Rental may contact me about this request. You will ask me before sharing my details with a generator rental company, and share them only if I agree.</span></label></div>
+    <p class="full reply-sla">CCE Partners LLC reads every request and replies within 1 business day.</p>
     <div class="full"><button class="btn" type="submit">Send quote request</button></div>
     <p class="form-privacy-note">Delivered to our inbox through FormSubmit (which may show a spam check). See our <a href="privacy.html">Privacy policy</a>.</p>
    </form>
@@ -292,5 +338,38 @@
   <p><a href="/">Home</a><span class="footer-sep" aria-hidden="true">&middot;</span><a href="/#quote">Request a quote</a><span class="footer-sep" aria-hidden="true">&middot;</span><a href="for-generator-companies.html">For generator companies</a><span class="footer-sep" aria-hidden="true">&middot;</span><a href="privacy.html">Privacy</a></p>
  </div>
 </footer>
+<script>
+(function () {
+  var JOBS = {
+    "commercial-standby": "Commercial standby generator rental",
+    "industrial-3-phase": "Industrial 3-phase generator rental",
+    "emergency-backup-power": "Emergency backup power",
+    "fuel-cable-delivery": "Generator fuel, cable, and delivery"
+  };
+  function jobFrom(str) {
+    var m = /[?&]job=([^&#]*)/.exec(str || "");
+    if (!m) { return ""; }
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
+  }
+  function apply() {
+    var slug = jobFrom(window.location.search) || jobFrom(window.location.hash);
+    if (!Object.prototype.hasOwnProperty.call(JOBS, slug)) { return; }
+    var field = document.getElementById("q-job-guide");
+    if (field) { field.value = JOBS[slug]; }
+    var note = document.getElementById("job-context");
+    if (note) {
+      note.textContent = "Job type from the guide you were reading: " + JOBS[slug] + ". It is included with your request. Add your own details below.";
+      note.hidden = false;
+    }
+    var hash = window.location.hash || "";
+    if (hash === "#quote" || hash.indexOf("#quote?") === 0) {
+      var target = document.getElementById("quote");
+      if (target && target.scrollIntoView) { target.scrollIntoView(); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", apply); } else { apply(); }
+  window.addEventListener("hashchange", apply);
+})();
+</script>
 </body>
 </html>
